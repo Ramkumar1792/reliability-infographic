@@ -2,15 +2,15 @@
 
 A transparent machine-learning starter project using a synthetic equipment dataset. It demonstrates a baseline classification workflow, not a deployable aircraft-engine prediction system.
 
-## Current scope
+## Capabilities
 - Synthetic labelled dataset.
-- Train/test split with stratification.
-- Baseline Random Forest classifier.
-- Precision, recall, F1 and confusion-matrix reporting.
-- Explicit separation between model demonstration and engineering decision-making.
+- Stratified train/test split.
+- Random Forest baseline pipeline.
+- Accuracy, precision, recall and F1 metrics.
+- Classification report CSV, metrics JSON and confusion-matrix chart.
+- Automated test for the reusable model/evaluation helper.
 
 ## Run
-Requires Python 3.10+.
 
 ```bash
 python -m venv .venv
@@ -18,7 +18,12 @@ python -m venv .venv
 source .venv/Scripts/activate
 pip install -r requirements.txt
 python src/train_baseline.py
+pytest -q
 ```
 
-## Engineering and ML limitations
-The data is synthetic and the target label is artificially generated for learning. Performance metrics do not indicate real-world predictive capability. This model must not be used for aircraft dispatch, maintenance planning, safety decisions or diagnosis. A real application requires representative validated data, leakage controls, temporal validation, class-imbalance analysis, calibration, explainability, monitoring and domain approval.
+## Outputs
+- `outputs/metrics.json`
+- `outputs/classification_report.csv`
+- `outputs/confusion_matrix.png`
+
+See [model evaluation notes](docs/evaluation.md). The labels are artificially generated and performance metrics do not indicate real-world predictive capability. Random splitting is used only for this starter demonstration; time-dependent real data generally requires time-ordered or asset-grouped validation. Never use this model for dispatch, maintenance planning, safety decisions or diagnosis.
