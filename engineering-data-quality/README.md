@@ -2,15 +2,14 @@
 
 A reusable starter utility for validating tabular engineering data before analysis.
 
-## Current scope
-- Required-column checks.
-- Missing-value and duplicate-row checks.
-- Numeric conversion and range checks.
-- A machine-readable validation report.
-- A synthetic sample dataset.
+## Checks
+- Required-column presence.
+- Missing values.
+- Duplicate record identifiers.
+- Numeric-field parseability.
+- Machine-readable validation report and summary chart.
 
 ## Run
-Requires Python 3.10+.
 
 ```bash
 python -m venv .venv
@@ -18,10 +17,11 @@ python -m venv .venv
 source .venv/Scripts/activate
 pip install -r requirements.txt
 python src/validate_engineering_data.py
+pytest -q
 ```
 
 ## Outputs
-The script writes `outputs/validation_report.csv` and prints a concise summary.
+- `outputs/validation_report.csv`
+- `outputs/validation_summary.png`
 
-## Important
-The sample schema and range checks are generic examples only. Replace them with requirements approved for the specific data source and engineering application. Do not use these checks as OEM acceptance limits or maintenance criteria.
+See [validation rules](docs/rules.md). The schema and checks are generic examples; PASS means only that the implemented structural check passed. It does not establish measurement accuracy, calibration validity, engineering acceptability or airworthiness. Use synthetic data for learning and define real checks from an approved source specification.
