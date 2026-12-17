@@ -1,44 +1,57 @@
-# Reliability Infographic & Engineering Analytics Portfolio
+# Aerospace Engineering & Data Analytics Portfolio
 
 <div align="center">
 
-### Aerospace engineering · Reliability concepts · Python · Engineering data analytics
+### Aerospace engineering · Reliability methods · Python · Data analytics · Machine learning
 
-**A public learning portfolio built around transparent, reproducible examples.**
+A public portfolio of reproducible learning projects using synthetic datasets and documented assumptions.
 
 </div>
 
----
+## Project catalogue
 
-## Portfolio projects
+| # | Project | Focus | Contents |
+|---|---|---|---|
+| 1 | [Engine Health Monitoring](./engine-data-analytics/) | Engine parameter analytics | Python analysis, optional Streamlit dashboard, CSV/chart outputs, tests |
+| 2 | [Engineering Reliability Toolkit](./engineering-reliability-toolkit/) | Life-data methods | Weibull reliability/hazard functions, sample fit, plot and tests |
+| 3 | [Engineering Data Quality](./engineering-data-quality/) | Data validation | Schema/missing/duplicate/numeric checks, reports and tests |
+| 4 | [Predictive Maintenance Baseline](./predictive-maintenance-baseline/) | Applied ML learning | Synthetic classification, evaluation metrics, confusion matrix and tests |
+| 5 | [Reliability Engineering Knowledge](./reliability-engineering-knowledge/) | Technical documentation | FMEA, FTA, Weibull, Crow-AMSAA and investigation workflow notes |
+| 6 | [Engineering Data Automation](https://github.com/Ramkumar1792/Automation) | Reconciliation automation | Private repository with CSV comparison utility, examples, tests and CI |
 
-| Project | What it demonstrates | Status |
-|---|---|---|
-| [Engine Health Monitoring](./engine-data-analytics/) | Synthetic engine-parameter validation, trends, rolling averages and illustrative review flags | Starter implementation |
-| [Engineering Reliability Toolkit](./engineering-reliability-toolkit/) | Two-parameter Weibull reliability/hazard calculations and life-data visualization | Starter implementation |
-| [Engineering Data Quality](./engineering-data-quality/) | CSV schema, missing-value, duplicate-ID and numeric-field checks | Starter implementation |
-| [Predictive Maintenance Baseline](./predictive-maintenance-baseline/) | Synthetic-data classification with a Random Forest baseline and evaluation metrics | Starter implementation |
+## Run a Python project
 
-## Engineering knowledge areas
+Each code project has its own `requirements.txt`, README and tests. Example:
 
-- Reliability fundamentals and terminology
-- Failure Modes and Effects Analysis (FMEA)
-- Fault Tree Analysis (FTA)
-- Weibull analysis and life data
-- Reliability growth and Crow-AMSAA concepts
-- Engineering data visualization and quality
+```bash
+cd engine-data-analytics
+python -m venv .venv
+# Windows Git Bash:
+source .venv/Scripts/activate
+pip install -r requirements.txt
+python src/analyze_engine_data.py
+pytest -q
+```
 
-Topics are added as individual artifacts and examples are completed; a topic listing is not a claim of production-level implementation.
+For the optional interactive dashboard:
 
-## Data and confidentiality
+```bash
+pip install -r requirements-dashboard.txt
+streamlit run app.py
+```
 
-All included datasets are synthetic and intended only for learning. Do not upload proprietary engine information, customer records, investigation reports, internal screenshots or employer-owned documents.
+## Automated checks
 
-No example threshold or model output in this repository is an OEM limit, approved maintenance criterion, dispatch criterion or airworthiness instruction. Any real engineering use requires approved technical references, validated data and qualified review.
+GitHub Actions runs the test suites for the four public Python projects on pushes and pull requests. The private Automation repository has its own test workflow.
 
-## About
+## Data governance and limitations
 
-**Ramkumar Subramaniyan**  
-Aerospace engineering | Engine investigations | Data analytics | Python | Machine learning
+All datasets in the public examples are synthetic. Demonstration thresholds and model labels are not OEM limits, approved maintenance criteria, dispatch criteria or airworthiness instructions. These projects are educational examples, not production diagnostic or maintenance decision tools.
 
-[View GitHub profile](https://github.com/Ramkumar1792)
+Never publish employer-confidential information, customer records, investigation reports, internal screenshots, credentials or proprietary engineering data.
+
+## Maintainer
+
+**Ramkumar Subramaniyan** · Aerospace engineering · Engine investigations · Data analytics · Python
+
+[GitHub profile](https://github.com/Ramkumar1792)
