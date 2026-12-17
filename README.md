@@ -18,6 +18,10 @@ This repository is part of my engineering portfolio, focused on communicating re
 
 I bring 12 years of aerospace engineering experience, including engine-related technical analysis and in-service investigation work. This repository is a learning and knowledge-sharing space; it does not contain employer-confidential material.
 
+## Featured practical project
+
+[**Engine Health Monitoring — Python Data Analytics**](./engine-data-analytics/README.md) is a hands-on Python project using a synthetic sensor dataset. It demonstrates data validation, EGT/oil-pressure/vibration trend analysis, transparent demo flags, and chart/CSV exports. All thresholds are illustrative only, not approved engine limits.
+
 ## Topics to explore
 
 - Reliability fundamentals and terminology
