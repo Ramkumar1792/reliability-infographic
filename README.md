@@ -1,65 +1,44 @@
-# Reliability Infographic
+# Reliability Infographic & Engineering Analytics Portfolio
 
 <div align="center">
 
-### Reliability engineering explained through clear visual communication
+### Aerospace engineering · Reliability concepts · Python · Engineering data analytics
 
-**Aerospace engineering · Reliability concepts · Data-informed thinking**
-
-[![GitHub repo](https://img.shields.io/badge/GitHub-Repository-181717?logo=github)](https://github.com/Ramkumar1792/reliability-infographic)
+**A public learning portfolio built around transparent, reproducible examples.**
 
 </div>
 
 ---
 
-## About this repository
+## Portfolio projects
 
-This repository is part of my engineering portfolio, focused on communicating reliability-engineering ideas in a visual and accessible way.
+| Project | What it demonstrates | Status |
+|---|---|---|
+| [Engine Health Monitoring](./engine-data-analytics/) | Synthetic engine-parameter validation, trends, rolling averages and illustrative review flags | Starter implementation |
+| [Engineering Reliability Toolkit](./engineering-reliability-toolkit/) | Two-parameter Weibull reliability/hazard calculations and life-data visualization | Starter implementation |
+| [Engineering Data Quality](./engineering-data-quality/) | CSV schema, missing-value, duplicate-ID and numeric-field checks | Starter implementation |
+| [Predictive Maintenance Baseline](./predictive-maintenance-baseline/) | Synthetic-data classification with a Random Forest baseline and evaluation metrics | Starter implementation |
 
-I bring 12 years of aerospace engineering experience, including engine-related technical analysis and in-service investigation work. This repository is a learning and knowledge-sharing space; it does not contain employer-confidential material.
-
-## Featured practical project
-
-[**Engine Health Monitoring — Python Data Analytics**](./engine-data-analytics/README.md) is a hands-on Python project using a synthetic sensor dataset. It demonstrates data validation, EGT/oil-pressure/vibration trend analysis, transparent demo flags, and chart/CSV exports. All thresholds are illustrative only, not approved engine limits.
-
-## Topics to explore
+## Engineering knowledge areas
 
 - Reliability fundamentals and terminology
-- Failure modes and effects analysis (FMEA)
-- Fault tree analysis (FTA)
+- Failure Modes and Effects Analysis (FMEA)
+- Fault Tree Analysis (FTA)
 - Weibull analysis and life data
 - Reliability growth and Crow-AMSAA concepts
-- Engineering data visualization
+- Engineering data visualization and quality
 
-> The topics above describe the intended learning scope. They should not be interpreted as claims that every topic already has a completed artifact in this repository.
-
-## Suggested repository structure
-
-```text
-reliability-infographic/
-├── README.md
-├── images/
-│   └── reliability-overview.png
-├── infographics/
-│   ├── reliability-fundamentals.png
-│   └── weibull-analysis.png
-└── references/
-    └── learning-resources.md
-```
-
-## How to use
-
-1. Browse the visual materials in this repository.
-2. Read the accompanying explanation and assumptions.
-3. Refer to the cited public learning resources for further study.
+Topics are added as individual artifacts and examples are completed; a topic listing is not a claim of production-level implementation.
 
 ## Data and confidentiality
 
-Examples should use public, synthetic or appropriately anonymized data. Do not upload proprietary engine information, customer records, investigation reports, internal screenshots or employer-owned documents.
+All included datasets are synthetic and intended only for learning. Do not upload proprietary engine information, customer records, investigation reports, internal screenshots or employer-owned documents.
 
-## About the author
+No example threshold or model output in this repository is an OEM limit, approved maintenance criterion, dispatch criterion or airworthiness instruction. Any real engineering use requires approved technical references, validated data and qualified review.
+
+## About
 
 **Ramkumar Subramaniyan**  
 Aerospace engineering | Engine investigations | Data analytics | Python | Machine learning
 
-[View my GitHub profile](https://github.com/Ramkumar1792)
+[View GitHub profile](https://github.com/Ramkumar1792)
