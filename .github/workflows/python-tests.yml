@@ -1,5 +1,6 @@
 name: Python project tests
 
+# CI for the public Python learning projects.
 on:
   push:
     branches: [main]
@@ -12,11 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project:
-          - engine-data-analytics
-          - engineering-reliability-toolkit
-          - engineering-data-quality
-          - predictive-maintenance-baseline
+        project: [engine-data-analytics, engineering-reliability-toolkit, engineering-data-quality, predictive-maintenance-baseline]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -24,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
           cache: pip
           cache-dependency-path: ${{ matrix.project }}/requirements.txt
       - run: python -m pip install --upgrade pip
