@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from src.analyze_engine_data import REQUIRED, analyze, load_data
+from src.analyze_engine_data import analyze, load_data
 
 
 def sample_frame():
@@ -34,6 +34,9 @@ def test_load_data_rejects_missing_columns(tmp_path):
 
 def test_load_data_rejects_invalid_numeric(tmp_path):
     frame=sample_frame()
+    # Use object dtype so this test exercises CSV input validation rather than
+    # pandas' in-memory assignment rules for numeric columns.
+    frame["egt_c"] = frame["egt_c"].astype("object")
     frame.loc[0,"egt_c"]="bad"
     path=tmp_path/"bad.csv"
     frame.to_csv(path,index=False)
