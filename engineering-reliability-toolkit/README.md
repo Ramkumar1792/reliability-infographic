@@ -1,15 +1,15 @@
 # Engineering Reliability Toolkit
 
-A Python learning project for common reliability-engineering calculations using transparent, documented methods.
+A Python learning project for transparent two-parameter Weibull calculations using synthetic life data.
 
-## Current scope
-- Two-parameter Weibull reliability, unreliability and hazard functions.
-- Weibull probability-plot coordinates for exploratory life-data review.
-- Mean time to failure (MTTF) for a two-parameter Weibull distribution.
-- Input validation and a small synthetic example.
+## Capabilities
+- Reliability and hazard functions.
+- Model-based mean time to failure (MTTF).
+- Maximum-likelihood fit to observed sample events.
+- CSV curve output and combined reliability/hazard visualization.
+- Automated mathematical unit tests.
 
 ## Run
-Requires Python 3.10+.
 
 ```bash
 python -m venv .venv
@@ -17,16 +17,14 @@ python -m venv .venv
 source .venv/Scripts/activate
 pip install -r requirements.txt
 python src/reliability_analysis.py
+pytest -q
 ```
 
-## Interpretation and limitations
-This is an educational calculation toolkit, not an approved reliability assessment or maintenance decision tool. Real analyses require justified population assumptions, censoring treatment, data-quality review, confidence bounds and engineering context. The sample values are synthetic.
+## Outputs
+- `outputs/weibull_curve.csv`
+- `outputs/weibull_curves.png`
 
-## Structure
-```text
-engineering-reliability-toolkit/
-├── src/reliability_analysis.py
-├── data/sample_lifetimes.csv
-├── requirements.txt
-└── README.md
-```
+See [methodology](docs/methodology.md) for equations and interpretation.
+
+## Limitations
+The current fit uses observed events only and does not incorporate right-censored records. It is not suitable for real censored life-data analysis, approved reliability assessment or maintenance decisions. Real analyses need population justification, censoring treatment, confidence bounds, data-quality review and engineering context. All included data is synthetic.
