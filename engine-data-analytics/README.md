@@ -1,79 +1,43 @@
 # Engine Health Monitoring — Python Data Analytics
 
-A portfolio project demonstrating an end-to-end analysis workflow for synthetic turbofan engine sensor data.
+A reproducible Python project for exploring a synthetic turbofan engine-parameter dataset.
 
-## What this project demonstrates
+## Capabilities
+- Validate required fields, numeric values and flight-cycle ordering.
+- Review EGT, oil-pressure and vibration trends.
+- Calculate rolling averages and transparent demonstration flags.
+- Export a CSV analysis report and a multi-parameter trend chart.
+- Explore the data interactively with an optional Streamlit dashboard.
+- Run automated tests with pytest.
 
-- Loading and validating structured engine-parameter data with Pandas.
-- Reviewing EGT, oil pressure and vibration trends across sample flight cycles.
-- Applying transparent, rule-based demonstration flags.
-- Calculating rolling averages to make gradual trends easier to inspect.
-- Exporting a review CSV and a multi-parameter trend chart.
-
-## Dataset
-
-`data/sample_engine_data.csv` is entirely synthetic and was created for this portfolio exercise. It does not represent any specific engine model, customer, operator, event, or real operating condition.
-
-## Important engineering limitation
-
-The thresholds in `src/analyze_engine_data.py` are **illustrative demonstration values only**. They are not OEM limits, approved maintenance thresholds, operating limits, dispatch criteria, or airworthiness instructions. This script is an educational analytics example, not an engine health diagnostic or maintenance decision tool.
-
-## Project structure
-
-```text
-engine-data-analytics/
-├── data/
-│   └── sample_engine_data.csv
-├── src/
-│   └── analyze_engine_data.py
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-## Run locally
-
-Requires Python 3.10 or newer.
+## Setup and run
+Requires Python 3.10+.
 
 ```bash
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS / Linux:
-source .venv/bin/activate
-
+# Windows Git Bash:
+source .venv/Scripts/activate
 pip install -r requirements.txt
 python src/analyze_engine_data.py
+pytest -q
 ```
 
-To use another compatible CSV:
+Optional dashboard:
 
 ```bash
-python src/analyze_engine_data.py --input path/to/your_sample.csv --output-dir outputs
+pip install -r requirements-dashboard.txt
+streamlit run app.py
 ```
 
 ## Outputs
+- `outputs/engine_health_analysis.csv`
+- `outputs/engine_parameter_trends.png`
 
-The script generates:
+## Documentation
+See [methodology and interpretation](docs/methodology.md). The optional dashboard supports flight-cycle filtering, parameter selection and CSV download.
 
-- `outputs/engine_health_analysis.csv` — original samples, rolling means, flags and demonstration status.
-- `outputs/engine_parameter_trends.png` — EGT, oil pressure and vibration trend plots.
-
-## Suggested investigation workflow
-
-1. Confirm source, units, completeness and data quality.
-2. Establish operating context before comparing parameter values.
-3. Review trends and co-occurring parameter changes.
-4. Check flagged records against approved technical references and qualified engineering review.
-5. Document assumptions, limitations and evidence before drawing conclusions.
-
-## Future enhancements
-
-- Add exploratory correlation analysis and operating-condition segmentation.
-- Add unit tests and a reproducible notebook.
-- Compare simple statistical baselines with an ML anomaly-detection model.
-- Add a Streamlit dashboard after the analysis logic is validated.
+## Dataset and engineering limitations
+The dataset is synthetic and does not represent a specific engine, customer, operator, event or real operating condition. Values in `DEMO_LIMITS` are illustrative software settings only, not OEM limits, maintenance instructions, operating limits, dispatch criteria or airworthiness criteria. A flagged row is not a diagnosis or a maintenance recommendation.
 
 ## Author
-
 Ramkumar Subramaniyan — aerospace engineering, engine investigations, data analytics and Python learning portfolio.
